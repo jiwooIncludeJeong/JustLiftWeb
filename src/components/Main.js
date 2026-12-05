@@ -1,84 +1,93 @@
 import '../App.css';
 import React, { useState } from 'react';
 import { CountdownCircleTimer } from 'react-countdown-circle-timer';
-import {Link} from 'react-router-dom';
+import { useHistory } from 'react-router-dom';
+import Button from './Button';
 
+const DEFAULT_SEC = 60;
+
+const pad = (n) => String(n).padStart(2, '0');
 
 const renderTime = ({ remainingTime }) => {
   if (remainingTime === 0) {
-    return <div className="timer">쉬는 시간 종료</div>;
+    return <div className="timer timer--done">쉬는 시간 종료</div>;
   }
-
-  var minutes = Math.floor(remainingTime / 60);
-  var seconds = remainingTime % 60;
-  var Time = '';
-  if (minutes < 10) minutes = `0${minutes}`;
-  if (seconds < 10) seconds = `0${seconds}`;
-  Time = `${minutes}:${seconds}`;
   return (
     <div className="timer">
-      <div className="text">Remaining</div>
-      <div className="value">{Time}</div>
-      <div className="text">seconds</div>
+      <div className="timer__label">남은 시간</div>
+      <div className="timer__value">
+        {pad(Math.floor(remainingTime / 60))}:{pad(remainingTime % 60)}
+      </div>
     </div>
-  )
+  );
 };
 
 const Main = ({ match }) => {
+  const parsed = Number(match.params.sec);
+  const sec = Number.isInteger(parsed) && parsed > 0 ? parsed : DEFAULT_SEC;
+
   const [key, setKey] = useState(0);
   const [count, setCount] = useState(0);
-  const [start, setStart] = useState(false);
-  const [sec, setSec] = useState(Number(match.params.sec));
+  const [running, setRunning] = useState(false);
+  const history = useHistory();
 
-  const nextKey = () => {
-    setKey((prevKey) => prevKey + 1)
-  }
-
-  const NewButton = (props) => {
-    return (
-      <button className="button" onClick={() => { props.onClick() }}>
-        <div className="buttontext">
-          {props.name}
-        </div>
-      </button>
-    )
-  }
+  const resetTimer = () => {
+    setRunning(false);
+    setKey((k) => k + 1);
+  };
 
   return (
-    <div className="frame">
-      <h1>
-        🏋 ➡ {count}세트
-      </h1>
+    <main className="frame">
+      <header className="header">
+        <p className="subtitle">완료한 세트</p>
+        <h1 className="set-count">
+          <span className="set-count__num">{count}</span>
+          <span className="set-count__unit">세트</span>
+        </h1>
+      </header>
+
       <div className="timer-wrapper">
         <CountdownCircleTimer
           key={key}
-          onComplete={() => { 
-            setCount(count + 1); 
-            nextKey(); 
-            setStart(false); 
+          size={260}
+          strokeWidth={14}
+          trailColor="#E6ECF1"
+          onComplete={() => {
+            setCount((c) => c + 1);
+            resetTimer();
           }}
-          isPlaying={start}
+          isPlaying={running}
           duration={sec}
           colors={[
             ['#004777', 0.4],
             ['#F7B801', 0.4],
             ['#A30000'],
-          ]}>
+          ]}
+        >
           {renderTime}
         </CountdownCircleTimer>
       </div>
-      <NewButton name="시작" onClick={() => { setStart(true) }} />
-      <br />
-      <NewButton name="멈춤" onClick={() => { setStart(false) }} />
-      <br />
-      <NewButton name="시간 초기화" onClick={() => { setStart(false); nextKey(); }} />
-      <br />
-      <NewButton name="세트 초기화" onClick={() => { setCount(0); }} />
-      <br />
-      <Link to={`/`}><NewButton name="시간 재설정" onClick={() => { }} /></Link>
 
-    </div>
+      <div className="actions">
+        <Button
+          size="large"
+          variant={running ? 'pause' : 'primary'}
+          onClick={() => setRunning((r) => !r)}
+        >
+          {running ? '일시정지' : '시작'}
+        </Button>
+
+        <div className="actions__row">
+          <Button variant="secondary" onClick={resetTimer}>시간 초기화</Button>
+          <Button variant="secondary" onClick={() => setCount(0)}>세트 초기화</Button>
+        </div>
+
+        <Button variant="ghost" onClick={() => history.push('/')}>
+          쉬는 시간 다시 설정
+        </Button>
+      </div>
+    </main>
   );
-}
+};
 
 export default Main;
