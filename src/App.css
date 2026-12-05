@@ -1,59 +1,262 @@
-h1 {
-  font-family: "Roboto";
-  text-align: center;
-  margin-bottom: 40px;
-}
-.modalTitle{
-  justify-content:flex-start;
-  margin-bottom: 0px;
-}
-
+/* ---------- Layout ---------- */
 .frame {
-  text-align: center;
+  min-height: 100vh;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 48px 20px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 32px;
+  text-align: center;
 }
 
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 16px;
+  color: var(--color-muted);
+}
+
+.card {
+  width: 100%;
+  padding: 24px;
+  background: var(--color-surface);
+  border-radius: 20px;
+  box-shadow: 0 4px 24px rgba(0, 40, 70, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ---------- Presets ---------- */
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.chip {
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: #eaf1f6;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.chip:hover {
+  background: #dbe7f0;
+}
+
+.chip--active {
+  color: #fff;
+  background: var(--color-primary);
+}
+
+.chip--active:hover {
+  background: var(--color-primary-hover);
+}
+
+/* ---------- Input ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.field__label {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.field__control {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.timeSet {
+  width: 120px;
+  padding: 6px 0;
+  font-size: 48px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--color-text);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--color-border);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.timeSet:focus {
+  border-bottom-color: var(--color-primary);
+}
+
+.timeSet[aria-invalid='true'] {
+  border-bottom-color: var(--color-danger);
+}
+
+.field__unit {
+  font-size: 20px;
+  color: var(--color-muted);
+}
+
+.field__hint {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.field__hint--error {
+  color: var(--color-danger);
+}
+
+/* ---------- Set counter ---------- */
+.set-count {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+}
+
+.set-count__num {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.set-count__unit {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* ---------- Timer ---------- */
 .timer-wrapper {
-  height: 180px;
   display: flex;
   justify-content: center;
-  margin-bottom: 40px;
 }
 
-.text {
-  color: #aaa;
+.timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
 }
 
-.value {
-  font-size: 40px;
+.timer__label {
+  font-size: 15px;
+  color: var(--color-muted);
 }
 
-.button{
-  margin-top: 10px;
-  margin-bottom: 10px;
-  height: 50px;
-  width: 200px;
-  background-color: #004777;
-  border-radius: 20;
-  padding: 10;
-  border-color: white;
+.timer__value {
+  font-size: 56px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
-.buttontext{
-  font-size: 25px;
-  font-family: "12롯데마트드림Light";
-  color : white;
-}
-
-.modalText{
+.timer--done {
   font-size: 20px;
-  font-family: "12롯데마트드림Light";
-  height: 180px;
+  font-weight: 700;
 }
-.timeSet{
-  font-size: 40px;
-  font-family: "12롯데마트드림Light";
-  height: 40px;
-  width: 100px;
+
+/* ---------- Buttons ---------- */
+.actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.actions__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.button {
+  height: 48px;
+  padding: 0 20px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s, opacity 0.15s;
+}
+
+.button:focus-visible,
+.chip:focus-visible {
+  outline: 3px solid rgba(0, 71, 119, 0.35);
+  outline-offset: 2px;
+}
+
+.button--large {
+  width: 100%;
+  height: 60px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.button--primary {
+  color: #fff;
+  background: var(--color-primary);
+  box-shadow: 0 4px 12px rgba(0, 71, 119, 0.25);
+}
+
+.button--primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.button--pause {
+  color: var(--color-text);
+  background: var(--color-accent);
+  box-shadow: 0 4px 12px rgba(247, 184, 1, 0.3);
+}
+
+.button--secondary {
+  color: var(--color-primary);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.button--secondary:hover {
+  background: #eef3f7;
+}
+
+.button--ghost {
+  color: var(--color-muted);
+  background: transparent;
+}
+
+.button--ghost:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
 }
